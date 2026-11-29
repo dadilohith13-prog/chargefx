@@ -22,8 +22,9 @@
 <label><input type="checkbox" id="mute"> Mute sounds</label>
 <label>Custom wallpaper <input type="file" id="wall" accept="image/*"></label>
 <div class="row"><button id="clrWall">Remove wallpaper</button><button id="reset">Reset settings</button><button data-go="about">About</button></div></section>
-<section id="about" class="scr"><h2>About CHARGE FX</h2><p>Version 1.0. Uses real Android battery data. Automatic full-screen launch on plug-in may be restricted by some devices (battery optimisation, overlay permission). Open the app once after plugging in if your device blocks it.</p></section>
+<section id="about" class="scr"><h2>About CHARGE FX</h2><p>Version 1.0. Uses real Android battery data. Automatic full-screen launch on plug-in may be restricted by some devices. Open the app once after plugging in if your device blocks it.</p></section>
 </main>
 <nav><button data-go="home">🏠</button><button data-go="gallery">✨</button><button data-go="photo">🖼</button><button data-go="battery">🔋</button><button data-go="settings">⚙</button></nav>
 <div id="charge"><canvas id="cv"></canvas><button id="close">✕</button><button id="fav">☆</button></div>
+<script>window.onerror=function(m,s,l){var d=document.createElement('div');d.style.cssText='position:fixed;top:40px;left:8px;right:8px;z-index:99;background:#300;color:#fff;padding:10px';d.textContent='ERR: '+m+' line '+l;document.body.appendChild(d)};setTimeout(function(){var s=document.getElementById('splash');if(s)s.style.display='none'},2000)</script>
 <script src="script.js"></script></body></html>
