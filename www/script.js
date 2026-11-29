@@ -6,7 +6,7 @@ const ANIMS=[['Neon RGB','ring',['#f0f','#0ff','#ff0']],['Fire Energy','fire',['
 const PALS=[['Neon Blue',['#0af','#0ff','#fff']],['RGB Rainbow',['#f00','#0f0','#00f']],['Fire Energy',['#f50','#fa0','#ff0']],['Purple Galaxy',['#a0f','#f0f','#8af']],['Electric Green',['#0f4','#af0','#fff']],['Golden Energy',['#fb0','#ff8','#fff']]];
 // ---- battery (native plugin, web fallback)
 const Cap=window.Capacitor,native=Cap&&Cap.isNativePlatform&&Cap.isNativePlatform();
-const Plug=native?Cap.registerPlugin('ChargeBattery'):null;
+const Plug=(Cap&&Cap.Plugins&&Cap.Plugins.ChargeBattery)||null;
 let B={level:null,charging:false,temp:null,health:null,status:'Unknown',source:''};
 async function readBattery(){
  try{if(Plug){const r=await Plug.getInfo();B=r}
