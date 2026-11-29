@@ -87,3 +87,11 @@ function draw(x,W,H,t,p,A,photo){const [nm,kind,cols]=A;let pc=cols,L=null;const
  else if(kind==='batt'){const bw=m*.5,bh=m*.26;x.strokeStyle=cols[1];x.lineWidth=m*.012;x.shadowColor=cols[0];x.shadowBlur=20;x.strokeRect(X-bw/2,Y-bh/2,bw,bh);x.fillRect(X+bw/2,Y-bh*.15,m*.02,bh*.3);x.fillStyle=cols[0];x.globalAlpha=.7+.3*Math.sin(t*4);x.fillRect(X-bw/2+6,Y-bh/2+6,(bw-12)*p/100,bh-12);x.globalAlpha=1;x.shadowBlur=0;txt(p+'%',Y+bh,m*.1)}
  else if(kind==='clock'){const d=new Date();txt(d.toTimeString().slice(0,5),Y-m*.1,m*.18);x.font=`${m*.05}px system-ui`;x.fillStyle=cols[0];x.fillText(`⚡ ${p}% charging`,X,Y+m*.12)}
  x.restore()}
+// ---- auto launch on charger (native service)
+(function(){const st=document.getElementById('settings');if(!st)return;
+ const d=document.createElement('div');d.className='glass';d.innerHTML='<b>Auto-launch when charging</b><p id="autoSt" style="font-size:13px;opacity:.8"></p><div class="row"><button id="autoOn" class="pri">Enable</button><button id="autoOff">Disable</button></div>';st.appendChild(d);
+ const msg=t=>document.getElementById('autoSt').textContent=t;
+ const refresh=async()=>{if(!Plug)return msg('Works only in the installed app.');let o={granted:false};try{o=await Plug.hasOverlay()}catch(e){}msg((S.auto?'Enabled. ':'Disabled. ')+(o.granted?'Overlay permission OK.':'Overlay permission missing: tap Enable and allow "Display over other apps".'))};
+ document.getElementById('autoOn').onclick=async()=>{if(!Plug)return;try{const o=await Plug.hasOverlay();if(!o.granted){await Plug.openOverlaySettings();alert('Turn ON "Allow display over other apps" for CHARGE FX, go back, then tap Enable again.');return}await Plug.startAuto();S.auto=true;save();refresh()}catch(e){alert('Error: '+e)}};
+ document.getElementById('autoOff').onclick=async()=>{if(!Plug)return;try{await Plug.stopAuto()}catch(e){}S.auto=false;save();refresh()};
+ if(Plug&&S.auto)Plug.startAuto().catch(()=>{});refresh()})();
